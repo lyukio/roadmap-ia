@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<title>Trilha de IA aplicada</title>
+<meta name="claude:search" content="Plano de estudos de IA aplicada em português, em 13 etapas ordenadas, de tokens a RAG, agentes, MCP, avaliação e segurança. A pessoa segue passos com tempo estimado, copia códigos, marca o que concluiu, testa o que aprendeu e guarda anotações. Visual azul-cobalto e branco, com lista de etapas e barra de progresso. Também: roadmap, curso, checklist de estudos.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Space+Grotesk:wght@600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0a0d18);--ink:light-dark(#0c1020,#e9ecf8);--sub:light-dark(#4b5268,#a5adc6);--zone:light-dark(#eef2ff,#141a30);--line:light-dark(#cdd5f0,#2b3454);--top:light-dark(#1240e0,#1c3cb4);--ac:light-dark(#1240e0,#93abff);--acx:light-dark(#fff,#0a0d18);--code:light-dark(#0c1230,#060812)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding:16px 0 64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;font-weight:600;line-height:1.1;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,50px)}h2{font-size:24px;margin:44px 0 12px}h3{font-size:17px;line-height:1.3}
+p{margin:0 0 12px;max-width:68ch}a{color:var(--ac);text-underline-offset:3px}
+button,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.w{max-width:1120px;margin:auto;padding-inline:max(16px,4vw)}
+header{background:var(--top);color:#fff;padding-block:clamp(24px,4vw,48px)}
+header a{color:#fff}header p{margin:14px 0 0;font-size:17px}header :focus-visible{outline-color:#fff}
+.bar{height:10px;background:#ffffff3d;margin-top:24px}.bar i{display:block;height:100%;background:#fff}
+.meta{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:12px;align-items:center}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:8px 20px;border:0;background:var(--ac);color:var(--acx);font-weight:600;text-decoration:none;cursor:pointer}
+header .btn{background:#fff;color:#1240e0;margin-top:22px}
+.btn.o{background:none;color:var(--ac);box-shadow:inset 0 0 0 1.5px var(--ac)}
+select{min-height:44px;padding:6px 10px;background:var(--bg);border:1px solid var(--line)}
+.et{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
+.et a{display:grid;grid-template-columns:44px minmax(0,1fr) minmax(0,1.3fr) 96px;gap:4px 18px;align-items:center;padding:14px 8px;border-bottom:1px solid var(--line);color:inherit;text-decoration:none}
+.et a:hover,.et .now{background:var(--zone)}
+.et b{font:600 24px "Space Grotesk",sans-serif;color:var(--ac)}.et span{color:var(--sub)}.et em{font-style:normal;text-align:right;font-size:15px;color:var(--sub)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:0 48px}
+dl{margin:0}dt{font-weight:600;margin-top:14px}dd{margin:2px 0 0;color:var(--sub)}
+.zone{background:var(--zone);padding:20px clamp(16px,3vw,28px)}.zone :last-child{margin-bottom:0}
+.ps{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
+.ps li{border-bottom:1px solid var(--line);padding:14px 0}
+.ps label{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:14px;cursor:pointer;min-height:44px}
+.ps input{width:24px;height:24px;margin:1px 0 0;accent-color:var(--ac)}
+.ps small{font-size:14px;color:var(--sub);white-space:nowrap;padding-top:2px}
+.ps .ok label>span{color:var(--sub)}
+.cd{margin:12px 0 4px 42px;background:var(--code);color:#e6eaff}
+.cd div{display:flex;justify-content:space-between;align-items:center;padding:0 0 0 16px;font-size:14px;border-bottom:1px solid #ffffff24}
+.cd button{min-height:44px;padding:0 16px;background:none;border:0;color:#fff;font-weight:600;cursor:pointer}.cd :focus-visible{outline-color:#fff;outline-offset:-3px}
+pre{margin:0;padding:14px 16px;overflow:auto;max-height:440px;font:14px/1.55 ui-monospace,Consolas,monospace;tab-size:4}
+code{font-family:ui-monospace,Consolas,monospace;font-size:.92em;overflow-wrap:anywhere}
+details{border-bottom:1px solid var(--line)}summary{padding:12px 0;cursor:pointer;font-weight:600;min-height:44px}details p{color:var(--sub)}
+textarea{width:100%;min-height:140px;padding:12px;background:var(--bg);border:1px solid var(--line);resize:vertical;display:block}
+.nav{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;margin:40px 0 64px}
+.ft{position:sticky;bottom:0;background:var(--bg);border-top:1px solid var(--line)}#st{font-size:14px;color:var(--sub);padding-block:12px}
+@media(max-width:700px){.et a{grid-template-columns:36px minmax(0,1fr) auto}.et span{grid-column:2/-1;grid-row:2}.cd{margin-left:0}}
+</style></head><body>
+<div id="app"><header><div class="w"><h1>Trilha de IA aplicada</h1><p>Siga uma etapa por vez, na ordem.</p></div></header></div>
+<div class="ft"><div class="w" id="st" role="status">O progresso fica salvo neste navegador.</div></div>
+<script>
+{
+/*CONTEUDO*/
+const COD=/*CODIGOS*/;
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
+const K='roadmap-ia';
+const st=t=>{$('#st').textContent=t};
+const valido=o=>Object.fromEntries(Object.entries(o&&typeof o==='object'?o:{}).filter(([k,v])=>/^t\d+_\d+$/.test(k)?typeof v==='boolean':/^n\d+$/.test(k)?typeof v==='string':k==='h'&&v>0));
+const ler=()=>{try{return valido(JSON.parse(localStorage.getItem(K)||'{}'))}catch{return{}}};
+let dados=ler();
+const S=k=>dados[k];
+const gravar=()=>{try{localStorage.setItem(K,JSON.stringify(dados));st('Progresso salvo neste navegador.')}catch{st('Este navegador não deixou salvar. Baixe uma cópia do progresso antes de fechar.')}};
+const put=(k,v)=>{dados[k]=v;gravar()};
+const tid=(i,j)=>`t${i}_${j}`,obr=e=>e.passos.map((p,j)=>j).filter(j=>!e.passos[j].op);
+const min=e=>e.passos.reduce((a,p)=>a+(p.op?0:p.m),0),feitos=i=>obr(E[i]).filter(j=>S(tid(i,j))).length,fim=i=>feitos(i)===obr(E[i]).length;
+const hr=m=>m<60?m+' min':`${Math.floor(m/60)} h${m%60?' '+m%60+' min':''}`;
+const atual=()=>{const i=E.findIndex((_,i)=>!fim(i));return i<0?E.length-1:i};
+const total=E.reduce((a,e)=>a+min(e),0),resta=()=>E.reduce((a,e,i)=>a+obr(e).reduce((b,j)=>b+(S(tid(i,j))?0:e.passos[j].m),0),0);
+const pag=()=>{const m=location.hash.match(/^#etapa-(\d+)$/);return m&&E[+m[1]]?+m[1]:-1};
+const prazo=()=>{const r=resta(),h=+(S('h')||5);if(!r)return'Trilha concluída';const s=Math.ceil(r/60/h);return`Faltam cerca de ${hr(Math.round(r/5)*5||5)}: ${s} ${s>1?'semanas':'semana'}`};
+function home(){
+  const a=atual(),pc=Math.round((total-resta())/total*100),ini=pc>0;
+  return`<header><div class="w"><h1>Trilha de IA aplicada</h1><p>${E.length} etapas, uma por vez, na ordem. No fim, você terá um assistente que responde sobre os seus textos, com fontes, testes e proteção.</p>
+<div class="bar" role="img" aria-label="${pc}% concluído"><i style="width:${pc}%"></i></div><div class="meta"><span>${pc}% concluído</span><span id="pz">${prazo()}</span></div>
+<a class="btn" href="#etapa-${a}">${resta()?(ini?'Continuar':'Começar')+': '+E[a].n:'Rever a última etapa'}</a></div></header>
+<main class="w"><h2>Etapas</h2><ol class="et">${E.map((e,i)=>`<li><a href="#etapa-${i}" class="${i===a&&resta()?'now':''}"><b>${i}</b><h3>${e.n}</h3><span>${e.fim}</span><em>${fim(i)?'Concluída':feitos(i)?`${feitos(i)} de ${obr(e).length}`:hr(min(e))}</em></a></li>`).join('')}</ol>
+<div class="two"><section><h2>Como estudar</h2><dl><dt>Faça os passos de cima para baixo</dt><dd>Cada um diz o que ver ou fazer e quanto tempo leva. Marque ao terminar.</dd><dt>Digite e rode os códigos</dt><dd>Eles se somam: o arquivo de uma etapa é usado nas seguintes. Guarde todos na mesma pasta.</dd><dt>Responda antes de abrir a resposta</dt><dd>No fim da etapa há perguntas. Se errar, releia só a explicação daquele ponto.</dd><dt>Travou por mais de 30 minutos?</dt><dd>Use "Copiar pedido de ajuda" na etapa e cole em qualquer conversa com o Claude, junto com o erro.</dd></dl>
+<p style="margin-top:20px"><label for="hs">Horas por semana </label><select id="hs">${[2,3,5,8,10,15].map(h=>`<option ${h===+(S('h')||5)?'selected':''}>${h}</option>`).join('')}</select></p>
+<h2>Seu progresso</h2><p>Fica só neste navegador, sem conta. Limpar os dados do navegador apaga tudo, então baixe uma cópia de vez em quando. Ela também serve para continuar em outro computador.</p><p style="display:flex;flex-wrap:wrap;gap:12px"><button type="button" class="btn o" id="bx">Baixar cópia</button><button type="button" class="btn o" id="rs">Restaurar cópia</button><input type="file" id="arq" accept=".json" hidden></p></section>
+<section><h2>O que ficou de fora</h2><p>A base é o ${L('ganeko.dev/roadmaps','roadmap do Yudi Ganeko')}. Estes tópicos foram deixados para depois:</p><dl>${PULA.map(p=>`<dt>${p[0]}</dt><dd>${p[1]}</dd>`).join('')}</dl></section></div>
+<p style="margin-top:36px;color:var(--sub)">Os tempos são estimativas. Preços e nomes de modelos foram conferidos em 11 de dezembro de 2026. Os códigos foram testados com respostas simuladas, sem chamar as APIs reais. Em <code>extrair.py</code> e <code>juiz.py</code>, só a sintaxe foi verificada.</p></main>`}
+const cod=(nome,txt)=>`<div class="cd"><div><span>${esc(nome)}</span><button type="button" data-cp>Copiar</button></div><pre tabindex="0">${esc(txt)}</pre></div>`;
+function etapa(i){const e=E[i];
+  return`<header><div class="w"><a href="#inicio">Todas as etapas</a><h1 style="margin-top:14px">Etapa ${i}: ${e.n}</h1><p>${e.fim}</p><div class="bar"><i id="bi"></i></div><div class="meta"><span id="bt"></span><span>${hr(min(e))} no total</span>${e.projeto?'<span>Etapa de projeto</span>':''}</div></div></header>
+<main class="w"><h2>Por que agora</h2><p>${e.porque}</p><h2>A ideia</h2><div class="zone">${e.ideia}</div>
+<h2>Passo a passo</h2><ol class="ps">${e.passos.map((p,j)=>`<li><label><input type="checkbox" id="${tid(i,j)}"><span>${p.op?'<b>Opcional.</b> ':''}${p.t}</span><small>${p.m} min</small></label>${p.x?cod(/^[\[]/.test(p.x)?'golden.json':/^CREATE/.test(p.x)?'SQL':/^from/.test(p.x)?'rag.py':'PowerShell',p.x):''}${p.c?cod(p.c,COD[p.c]):''}</li>`).join('')}</ol>
+<h2>Pode avançar se souber responder</h2>${e.saber.map(q=>`<details><summary>${q[0]}</summary><p>${q[1]}</p></details>`).join('')}
+<h2><label for="nt">Suas anotações</label></h2><textarea id="nt" data-k="n${i}" placeholder="Resultados, dúvidas, o que deu errado"></textarea>
+<p style="margin-top:16px"><button type="button" class="btn o" id="aj">Copiar pedido de ajuda</button></p>
+<nav class="nav" aria-label="Etapas">${i?`<a class="btn o" href="#etapa-${i-1}">Anterior: ${E[i-1].n}</a>`:'<span></span>'}${E[i+1]?`<a class="btn" href="#etapa-${i+1}">Próxima: ${E[i+1].n}</a>`:'<a class="btn" href="#inicio">Ver todas as etapas</a>'}</nav></main>`}
+function sync(){const i=pag();if(i<0)return;
+  E[i].passos.forEach((p,j)=>{const c=$('#'+tid(i,j));c.checked=!!S(tid(i,j));c.closest('li').classList.toggle('ok',c.checked)});
+  const n=$('#nt');if(document.activeElement!==n)n.value=S('n'+i)||'';
+  const t=obr(E[i]).length;$('#bi').style.width=feitos(i)/t*100+'%';$('#bt').textContent=fim(i)?'Etapa concluída':`${feitos(i)} de ${t} passos`}
+function render(){const i=pag();$('#app').innerHTML=i<0?home():etapa(i);sync()}
+const txt=h=>{const d=document.createElement('div');d.innerHTML=h;return d.textContent};
+async function restaurar(f){
+  let o;try{o=valido(JSON.parse(await f.text()))}catch{o={}}
+  if(!Object.keys(o).length){st('Esse arquivo não é uma cópia do progresso. Nada foi alterado.');return}
+  const antes=dados;dados=o;gravar();render();
+  const b=document.createElement('button');b.type='button';b.className='btn o';b.style.marginLeft='12px';b.textContent='Desfazer';
+  st('Cópia restaurada.');b.onclick=()=>{dados=antes;gravar();render()};$('#st').append(b)}
+async function copiar(b,t){const o=b.dataset.o||(b.dataset.o=b.textContent);try{await navigator.clipboard.writeText(t);b.textContent='Copiado'}catch{b.textContent='Não copiou: selecione o texto'}setTimeout(()=>b.textContent=o,2000)}
+document.addEventListener('change',e=>{const t=e.target;
+  if(t.type==='checkbox'){put(t.id,t.checked);sync()}
+  if(t.id==='arq'&&t.files[0]){restaurar(t.files[0]);t.value=''}
+  if(t.id==='hs'){put('h',+t.value);$('#pz').textContent=prazo()}});
+document.addEventListener('input',e=>{if(e.target.id==='nt')put(e.target.dataset.k,e.target.value)});
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if('cp'in b.dataset)copiar(b,b.closest('.cd').querySelector('pre').textContent);
+  if(b.id==='bx'){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(dados,null,2)],{type:'application/json'}));a.download='progresso-roadmap-ia.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+  if(b.id==='rs')$('#arq').click();
+  if(b.id==='aj'){const i=pag(),x=E[i],f=x.passos.findIndex((p,j)=>!p.op&&!S(tid(i,j)));
+    copiar(b,`Estou estudando IA aplicada e travei. Explique em português simples, um passo por vez, e me faça uma pergunta no fim para ver se entendi.\n\nEtapa: ${x.n}\nObjetivo: ${x.fim}\nPasso em que parei: ${f<0?'todos concluídos':txt(x.passos[f].t)}${f>=0&&x.passos[f].c?`\n\nCódigo do passo (${x.passos[f].c}):\n${COD[x.passos[f].c]}`:''}\n\nMinhas anotações: ${S('n'+i)||'nenhuma'}\n\nMinha dúvida ou erro: `)}});
+addEventListener('hashchange',()=>{render();scrollTo(0,0)});
+render();
+addEventListener('storage',e=>{if(e.key===K){dados=ler();if(pag()<0)render();else sync()}});
+}
+</script></body></html>

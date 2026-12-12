@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+.env
+.claude/
+progresso-roadmap-ia.json
+
+# Seus textos e o que é gerado a partir deles
+projeto/docs/*
+!projeto/docs/.gitkeep
+projeto/golden.json
+projeto/indice.json
+projeto/notas/
+*.jsonl

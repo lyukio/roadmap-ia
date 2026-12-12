@@ -6,7 +6,7 @@ Trilha de estudos em 13 etapas, de tokens a um assistente com RAG, agentes, test
 
 Abra `index.html` no navegador. Não precisa de login, servidor nem instalação.
 
-O progresso e as anotações ficam no navegador. Use "Baixar cópia" na página inicial para guardar ou levar para outro computador.
+O progresso e as anotações ficam no navegador. Para levar a outro aparelho, use "Salvar em arquivo" na página inicial e depois "Carregar arquivo" no outro.
 
 ## Pastas
 

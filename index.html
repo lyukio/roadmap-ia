@@ -221,7 +221,7 @@ const valido=o=>Object.fromEntries(Object.entries(o&&typeof o==='object'?o:{}).f
 const ler=()=>{try{return valido(JSON.parse(localStorage.getItem(K)||'{}'))}catch{return{}}};
 let dados=ler();
 const S=k=>dados[k];
-const gravar=()=>{try{localStorage.setItem(K,JSON.stringify(dados));st('Progresso salvo neste navegador.')}catch{st('Este navegador não deixou salvar. Baixe uma cópia do progresso antes de fechar.')}};
+const gravar=()=>{try{localStorage.setItem(K,JSON.stringify(dados));st('Progresso salvo neste navegador.')}catch{st('Este navegador não deixou salvar. Use "Salvar em arquivo" na página inicial antes de fechar.')}};
 const put=(k,v)=>{dados[k]=v;gravar()};
 const tid=(i,j)=>`t${i}_${j}`,obr=e=>e.passos.map((p,j)=>j).filter(j=>!e.passos[j].op);
 const min=e=>e.passos.reduce((a,p)=>a+(p.op?0:p.m),0),feitos=i=>obr(E[i]).filter(j=>S(tid(i,j))).length,fim=i=>feitos(i)===obr(E[i]).length;
@@ -238,7 +238,7 @@ function home(){
 <main class="w"><h2>Etapas</h2><ol class="et">${E.map((e,i)=>`<li><a href="#etapa-${i}" class="${i===a&&resta()?'now':''}"><b>${i}</b><h3>${e.n}</h3><span>${e.fim}</span><em>${fim(i)?'Concluída':feitos(i)?`${feitos(i)} de ${obr(e).length}`:hr(min(e))}</em></a></li>`).join('')}</ol>
 <div class="two"><section><h2>Como estudar</h2><dl><dt>Faça os passos de cima para baixo</dt><dd>Cada um diz o que ver ou fazer e quanto tempo leva. Marque ao terminar.</dd><dt>Digite e rode os códigos</dt><dd>Eles se somam: o arquivo de uma etapa é usado nas seguintes. Guarde todos na mesma pasta.</dd><dt>Responda antes de abrir a resposta</dt><dd>No fim da etapa há perguntas. Se errar, releia só a explicação daquele ponto.</dd><dt>Travou por mais de 30 minutos?</dt><dd>Use "Copiar pedido de ajuda" na etapa e cole em qualquer conversa com o Claude, junto com o erro.</dd></dl>
 <p style="margin-top:20px"><label for="hs">Horas por semana </label><select id="hs">${[2,3,5,8,10,15].map(h=>`<option ${h===+(S('h')||5)?'selected':''}>${h}</option>`).join('')}</select></p>
-<h2>Seu progresso</h2><p>Fica só neste navegador, sem conta. Limpar os dados do navegador apaga tudo, então baixe uma cópia de vez em quando. Ela também serve para continuar em outro computador.</p><p style="display:flex;flex-wrap:wrap;gap:12px"><button type="button" class="btn o" id="bx">Baixar cópia</button><button type="button" class="btn o" id="rs">Restaurar cópia</button><input type="file" id="arq" accept=".json" hidden></p></section>
+<h2>Seu progresso</h2><p>Fica só neste navegador, sem conta. Para não perder, ou para continuar em outro aparelho: salve em um arquivo aqui e carregue esse arquivo lá. Carregar substitui o progresso que estiver no aparelho.</p><p style="display:flex;flex-wrap:wrap;gap:12px"><button type="button" class="btn o" id="bx">Salvar em arquivo</button><button type="button" class="btn o" id="rs">Carregar arquivo</button><input type="file" id="arq" accept=".json" hidden></p></section>
 <section><h2>O que ficou de fora</h2><p>A base é o ${L('ganeko.dev/roadmaps','roadmap do Yudi Ganeko')}. Estes tópicos foram deixados para depois:</p><dl>${PULA.map(p=>`<dt>${p[0]}</dt><dd>${p[1]}</dd>`).join('')}</dl></section></div>
 <p style="margin-top:36px;color:var(--sub)">Os tempos são estimativas. Preços e nomes de modelos foram conferidos em 11 de dezembro de 2026. Os códigos foram testados com respostas simuladas, sem chamar as APIs reais. Em <code>extrair.py</code> e <code>juiz.py</code>, só a sintaxe foi verificada.</p></main>`}
 const cod=(nome,txt)=>`<div class="cd"><div><span>${esc(nome)}</span><button type="button" data-cp>Copiar</button></div><pre tabindex="0">${esc(txt)}</pre></div>`;
@@ -258,10 +258,10 @@ function render(){const i=pag();$('#app').innerHTML=i<0?home():etapa(i);sync()}
 const txt=h=>{const d=document.createElement('div');d.innerHTML=h;return d.textContent};
 async function restaurar(f){
   let o;try{o=valido(JSON.parse(await f.text()))}catch{o={}}
-  if(!Object.keys(o).length){st('Esse arquivo não é uma cópia do progresso. Nada foi alterado.');return}
+  if(!Object.keys(o).length){st('Esse arquivo não tem um progresso salvo. Nada foi alterado.');return}
   const antes=dados;dados=o;gravar();render();
   const b=document.createElement('button');b.type='button';b.className='btn o';b.style.marginLeft='12px';b.textContent='Desfazer';
-  st('Cópia restaurada.');b.onclick=()=>{dados=antes;gravar();render()};$('#st').append(b)}
+  st('Progresso carregado do arquivo.');b.onclick=()=>{dados=antes;gravar();render()};$('#st').append(b)}
 async function copiar(b,t){const o=b.dataset.o||(b.dataset.o=b.textContent);try{await navigator.clipboard.writeText(t);b.textContent='Copiado'}catch{b.textContent='Não copiou: selecione o texto'}setTimeout(()=>b.textContent=o,2000)}
 document.addEventListener('change',e=>{const t=e.target;
   if(t.type==='checkbox'){put(t.id,t.checked);sync()}
